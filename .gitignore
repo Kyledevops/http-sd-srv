@@ -1,0 +1,45 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+http-sd-srv
+
+# Go test & build
+*.test
+*.out
+*.prof
+
+# Database
+data/*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Environment
+.env
+.env.*
+# misc
+.agent/
+.github/
+data/
+.clinerules
+.cursorrules
+.windsurfrules
+user_rules.md
+# Temporary
+tmp/
+*.tmp
+*.log

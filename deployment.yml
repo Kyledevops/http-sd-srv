@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: http-sd-srv
+  namespace: monitoring
+  labels:
+    app: http-sd-srv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: http-sd-srv
+  template:
+    metadata:
+      labels:
+        app: http-sd-srv
+    spec:
+      containers:
+      - name: http-sd-srv
+        image: us-harbor.aiaipool.com/devops/http-sd-srv:v2.0
+        ports:
+          - name: http
+            protocol: TCP
+            containerPort: 8000
+        env:
+          - name: GIN_MODE
+            value: "release"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        volumeMounts:
+        - name: data-volume
+          mountPath: /app/data
+      volumes:
+      - name: data-volume
+        persistentVolumeClaim:
+          claimName: http-sd-srv-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: http-sd-srv
+  namespace: monitoring
+spec:
+  selector:
+    app: http-sd-srv
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+      name: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: http-sd-srv-pvc
+  namespace: monitoring
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Mi
