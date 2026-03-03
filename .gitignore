@@ -24,7 +24,7 @@ data/*.db
 *.swo
 *~
 .DS_Store
-
+AGENTS.md
 # OS
 Thumbs.db
 
@@ -33,7 +33,6 @@ Thumbs.db
 .env.*
 # misc
 .agent/
-.github/
 data/
 .clinerules
 .cursorrules

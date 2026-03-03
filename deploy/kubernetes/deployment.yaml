@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: http-sd-srv
-        image: us-harbor.aiaipool.com/devops/http-sd-srv:v2.0
+        image: ghcr.io/kyledevops/http-sd-srv:latest
         ports:
           - name: http
             protocol: TCP
@@ -44,30 +44,3 @@ spec:
       - name: data-volume
         persistentVolumeClaim:
           claimName: http-sd-srv-pvc
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: http-sd-srv
-  namespace: monitoring
-spec:
-  selector:
-    app: http-sd-srv
-  ports:
-    - protocol: TCP
-      port: 8000
-      targetPort: 8000
-      name: http
-  type: ClusterIP
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: http-sd-srv-pvc
-  namespace: monitoring
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Mi
